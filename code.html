@@ -1,0 +1,864 @@
+<!DOCTYPE html><html lang="es" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gota de Vida — ODS 6: Agua limpia y saneamiento</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#006194',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#007BB9',
+        'on-primary-container': '#FDFCFF',
+        'primary-10': '#001D31',
+        'primary-95': '#E7F2FF',
+        'secondary': '#006591',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#39B8FD',
+        'on-secondary-container': '#004666',
+        'secondary-95': '#E5F2FF',
+        'tertiary': '#006947',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#00855B',
+        'on-tertiary-container': '#F5FFF6',
+        'tertiary-95': '#BEFFDB',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'background': '#F7F9FF',
+        'on-background': '#181C20',
+        'surface': '#F7F9FF',
+        'surface-dim': '#D7DAE0',
+        'surface-bright': '#FFFFFF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F1F4FA',
+        'surface-container': '#EBEEF4',
+        'surface-container-high': '#E5E8EE',
+        'surface-container-highest': '#DFE3E8',
+        'on-surface': '#181C20',
+        'surface-variant': '#DBE3EE',
+        'on-surface-variant': '#3F4850',
+        'outline': '#707881',
+        'outline-variant': '#BFC7D2',
+        'inverse-surface': '#2D3135',
+        'inverse-on-surface': '#EEF1F7',
+        'inverse-primary': '#93CCFF',
+        'shadow': '#000000',
+        'scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '200ms',
+        'surface-enter': '500ms',
+        'surface-exit': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@500;600;700&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 550ms cubic-bezier(0.2, 0, 0, 1), transform 550ms cubic-bezier(0.2, 0, 0, 1);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+      html {
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-secondary-container selection:text-on-secondary-container">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- 1. BARRA DE NAVEGACIÓN -->
+    <header class="sticky top-0 z-50 bg-surface-container-lowest/90 backdrop-blur-md border-b border-outline-variant/40">
+      <div class="max-w-[1200px] mx-auto px-gutter-md md:px-gutter-lg py-3 flex items-center justify-between gap-gutter-md">
+        <!-- Logo -->
+        <a href="#inicio" class="inline-flex items-center gap-gutter-sm group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-full pr-2">
+          <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-gradient-to-br from-primary to-secondary-container text-on-primary shadow-sm group-hover:scale-105 transition-transform duration-state-change ease-state-change">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2.5C12 2.5 5 10.2 5 14.8C5 18.8 8.1 22 12 22C15.9 22 19 18.8 19 14.8C19 10.2 12 2.5 12 2.5ZM9.6 16.5C9.2 15.6 9.3 14.3 9.9 13.3C10.1 12.9 10.7 13.1 10.6 13.6C10.4 14.4 10.5 15.2 10.8 15.9C11 16.4 9.8 17 9.6 16.5Z"></path>
+            </svg>
+          </span>
+          <span class="font-headline text-title-lg tracking-tight text-primary" data-design-text-token="title-lg">GOTA DE VIDA</span>
+        </a>
+
+        <!-- Menú Desktop -->
+        <nav aria-label="Navegación principal" class="hidden lg:flex items-center gap-gutter-lg">
+          <a href="#inicio" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change" data-design-text-token="label-lg">Inicio</a>
+          <a href="#problema" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change" data-design-text-token="label-lg">El problema</a>
+          <a href="#importancia" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change" data-design-text-token="label-lg">Importancia</a>
+          <a href="#soluciones" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change" data-design-text-token="label-lg">Soluciones</a>
+          <a href="#compromiso" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change" data-design-text-token="label-lg">Compromiso</a>
+        </nav>
+
+        <!-- Botón destacado + Menú móvil -->
+        <div class="flex items-center gap-gutter-sm">
+          <a href="#cuestionario" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="hidden sm:inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-2.5 rounded-full bg-primary text-on-primary font-label text-label-lg shadow-sm hover:bg-primary-container hover:-translate-y-0.5 active:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary-container transition-transform duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">Cuidemos el agua</span>
+          </a>
+
+          <button id="mobile-menu-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Abrir menú de navegación" aria-expanded="false" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-container-low text-primary hover:bg-primary-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change">
+            <span id="mobile-menu-icon" class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Menú desplegable móvil -->
+      <div id="mobile-menu" class="hidden lg:hidden border-t border-outline-variant/40 bg-surface-container-lowest px-gutter-md py-gutter-md">
+        <nav aria-label="Navegación móvil" class="flex flex-col gap-gutter-sm">
+          <a href="#inicio" class="mobile-nav-link px-3 py-2 rounded-md font-label text-label-lg text-on-surface hover:bg-primary-95 hover:text-primary transition-colors" data-design-text-token="label-lg">Inicio</a>
+          <a href="#problema" class="mobile-nav-link px-3 py-2 rounded-md font-label text-label-lg text-on-surface hover:bg-primary-95 hover:text-primary transition-colors" data-design-text-token="label-lg">El problema</a>
+          <a href="#importancia" class="mobile-nav-link px-3 py-2 rounded-md font-label text-label-lg text-on-surface hover:bg-primary-95 hover:text-primary transition-colors" data-design-text-token="label-lg">Importancia</a>
+          <a href="#soluciones" class="mobile-nav-link px-3 py-2 rounded-md font-label text-label-lg text-on-surface hover:bg-primary-95 hover:text-primary transition-colors" data-design-text-token="label-lg">Soluciones</a>
+          <a href="#compromiso" class="mobile-nav-link px-3 py-2 rounded-md font-label text-label-lg text-on-surface hover:bg-primary-95 hover:text-primary transition-colors" data-design-text-token="label-lg">Compromiso</a>
+          <a href="#cuestionario" class="mobile-nav-link mt-1 inline-flex items-center justify-center px-gutter-lg py-2.5 rounded-full bg-primary text-on-primary font-label text-label-lg" data-design-text-token="label-lg">Cuidemos el agua</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <!-- 2. SECCIÓN PRINCIPAL (HERO) -->
+      <section id="inicio" class="relative overflow-hidden min-h-[620px] md:min-h-[680px] flex items-center scroll-mt-20">
+        <!-- Imagen de fondo de río cristalino -->
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrCroSpfU2O5MVrEhjQJ7CtvggdI2aJHgjktl0vDq0hgW4OUPW6Xhn3P2BQ6YCg9qqGu22XcmuhX9DykdmclXIzeQOIZBB74NUzQ1BJPqLJ-hBJssfLrjBFl6JtJ5VvhDMulrJjmS7DzvqS7QD7gii7WiND0XirRnDDIXupWzq5XD0U5j6i-tpDidOZop13hoFKDbOp0q_BW5RFDyetMfBuKHJYNoaCdsLE9aZxB_qZaY0O-aJc7RTEb8-wL" alt="Río cristalino rodeado de naturaleza verde" class="absolute inset-0 w-full h-full object-cover">
+        <!-- Degradado azul profundo para alto contraste y atmósfera fresca -->
+        <div class="absolute inset-0 bg-gradient-to-br from-primary-10/90 via-primary-10/80 to-primary/75"></div>
+
+        <!-- Elementos gráficos decorativos de gotas de agua -->
+        <svg class="pointer-events-none absolute -top-12 right-12 w-48 h-48 text-secondary-container/20" viewBox="0 0 120 120" fill="currentColor" aria-hidden="true">
+          <path d="M60 8C60 8 20 52 20 78C20 100.1 37.9 118 60 118C82.1 118 100 100.1 100 78C100 52 60 8 60 8Z"></path>
+        </svg>
+        <svg class="pointer-events-none absolute bottom-10 right-1/4 w-24 h-24 text-on-primary/15 hidden md:block" viewBox="0 0 120 120" fill="currentColor" aria-hidden="true">
+          <path d="M60 8C60 8 20 52 20 78C20 100.1 37.9 118 60 118C82.1 118 100 100.1 100 78C100 52 60 8 60 8Z"></path>
+        </svg>
+        <svg class="pointer-events-none absolute top-24 left-8 w-16 h-16 text-tertiary-95/20 hidden lg:block" viewBox="0 0 120 120" fill="currentColor" aria-hidden="true">
+          <path d="M60 8C60 8 20 52 20 78C20 100.1 37.9 118 60 118C82.1 118 100 100.1 100 78C100 52 60 8 60 8Z"></path>
+        </svg>
+
+        <div class="relative z-10 max-w-[1200px] w-full mx-auto px-gutter-md md:px-gutter-lg py-section">
+          <div class="max-w-3xl flex flex-col items-start gap-gutter-lg">
+            <!-- Insignia ODS 6 -->
+            <div class="inline-flex items-center gap-gutter-sm px-4 py-1.5 rounded-full bg-primary-10/75 backdrop-blur-md border border-on-primary/30 text-on-primary">
+              <span class="w-2.5 h-2.5 rounded-full bg-tertiary-95"></span>
+              <span class="font-label text-label-md" data-design-text-token="label-md">ODS 6 · Agua limpia y saneamiento</span>
+            </div>
+
+            <h1 class="font-display text-display-lg-mobile md:text-display-lg text-on-primary text-balance" data-design-text-token="display-lg">
+              EL AGUA ES VIDA, NO LA DESPERDICIES
+            </h1>
+
+            <p class="font-body text-body-lg text-on-primary max-w-prose text-pretty" data-design-text-token="body-lg">
+              Cada gota cuenta. Cuidar el agua es proteger nuestro futuro y el de las próximas generaciones.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-gutter-md pt-2">
+              <a href="#soluciones" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-3.5 rounded-full bg-surface-container-lowest text-primary font-label text-label-lg shadow-lg hover:bg-primary-95 hover:-translate-y-0.5 active:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary-container transition-transform duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">water_drop</span>
+                <span data-design-text-token="label-lg">Conoce cómo ayudar</span>
+              </a>
+
+              <a href="#cuestionario" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3.5 rounded-full bg-primary/80 backdrop-blur-md border border-on-primary/35 text-on-primary font-label text-label-lg hover:bg-primary-container hover:-translate-y-0.5 transition-transform duration-state-change ease-state-change">
+                <span data-design-text-token="label-lg">Hacer cuestionario</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. SECCIÓN EL PROBLEMA -->
+      <section id="problema" class="py-section bg-surface scroll-mt-20">
+        <div class="max-w-[1200px] mx-auto px-gutter-md md:px-gutter-lg">
+          <div class="reveal max-w-2xl mb-gutter-xl flex flex-col gap-gutter-sm">
+            <span class="inline-flex w-fit items-center gap-1.5 px-3 py-1 rounded-full bg-primary-95 text-primary font-label text-label-md" data-design-text-token="label-md">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">water_drop</span>
+              Realidad actual
+            </span>
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">
+              El agua está en peligro
+            </h2>
+            <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+              Aunque cubre gran parte del planeta, el agua dulce disponible es limitada y enfrenta amenazas diarias por nuestras actividades.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
+            <!-- Tarjeta 1 -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="reveal group flex flex-col h-full bg-surface-container-lowest rounded-xl p-gutter-md border border-outline-variant/40 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-transform duration-state-change ease-state-change">
+              <div class="overflow-hidden rounded-md mb-gutter-md">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDM00gFopgdRV7WLtrstsVp9EZG27kEtBKE40OdfUdM6uhYnaIhYNEs7MwN-d2SnRSvyQT2a2kA3YFmVv-k7_JDcv3LNUWy4TDTa5PVDnfW7Bu7h8SlWAYfsf7zpT2tdRqm_WnsFhBlS8Z4AguAvrU81PcLI3cixGJdt-FYfAxpRYwShoUjpDVzFM4OLqUzQXdFZUHeZ9V_70XNt_2M58UJUmQOU5FKrMIQuyaoscbscCxbRjKkLVbfWir_u6DVyg8" alt="Contaminación de ríos y lagos con plásticos" class="w-full h-56 object-cover group-hover:scale-105 transition-transform duration-surface-enter ease-surface-enter">
+              </div>
+              <header class="mb-gutter-xs">
+                <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Contaminación de ríos y lagos</h3>
+              </header>
+              <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Plásticos, químicos y basura llegan a nuestros cauces naturales, destruyendo la vida acuática y reduciendo el agua segura.
+              </p>
+            </article>
+
+            <!-- Tarjeta 2 -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="reveal group flex flex-col h-full bg-surface-container-lowest rounded-xl p-gutter-md border border-outline-variant/40 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-transform duration-state-change ease-state-change">
+              <div class="overflow-hidden rounded-md mb-gutter-md">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDxViPDnfytSyAKHuPnN3DSnlJUSbhbqAGsUKKpjBic3Zcdi6DWyTBuwluJFxh_ijWN9mZeE2BnI1j7NGSz48XMKa-PR0DI1vgl93BRWlrGCgvC4mdY7_l0EeDZZcmhI3RQUnX_Y4ZcwoCcucZZAsJ5EnCKiIUwmS3t9LIjqHNJFzGHhOLaOxA-a1KuV3sf77e5zLRdzg-dIKUzsw-3IBEZRjUklB6g21H5c2PaKU2TiSOgxQJmy3CTdEp4" alt="Llave abierta desperdiciando agua potable" class="w-full h-56 object-cover group-hover:scale-105 transition-transform duration-surface-enter ease-surface-enter">
+              </div>
+              <header class="mb-gutter-xs">
+                <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Desperdicio de agua potable</h3>
+              </header>
+              <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Llaves abiertas sin uso, duchas largas y fugas sin reparar provocan la pérdida de miles de litros de agua tratada cada día.
+              </p>
+            </article>
+
+            <!-- Tarjeta 3 -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="reveal group flex flex-col h-full bg-surface-container-lowest rounded-xl p-gutter-md border border-outline-variant/40 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-transform duration-state-change ease-state-change">
+              <div class="overflow-hidden rounded-md mb-gutter-md">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrD_qInj32MyxoTKjnRZgMESzjxEckHzQ_y3vBUXxIoCspTFlfGAzbpYr441za8TcirkmYsu1hgSmFXdygIi9T-SZgbYC1F5M2mFI7gbRJe4PDRfpmHs6j1_ANQ05ufaTohgBgn5iyEktT2YYYLji9zYrCFlL5YIdBIdydbtwZBiEOccwKMBMLrHk3VslQHrHVBFURVNAJOI6nAASRRm3LO3mlRFQEb2Tokb76xd5OZZcWSZ-W8lUazN-E3_3UK9AQ" alt="Suelo seco por falta de acceso al agua limpia" class="w-full h-56 object-cover group-hover:scale-105 transition-transform duration-surface-enter ease-surface-enter">
+              </div>
+              <header class="mb-gutter-xs">
+                <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Falta de acceso al agua limpia</h3>
+              </header>
+              <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Millones de personas en el mundo aún carecen de agua potable segura en sus hogares, afectando su salud y desarrollo.
+              </p>
+            </article>
+
+            <!-- Tarjeta 4 -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="reveal group flex flex-col h-full bg-surface-container-lowest rounded-xl p-gutter-md border border-outline-variant/40 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-transform duration-state-change ease-state-change">
+              <div class="overflow-hidden rounded-md mb-gutter-md">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBbpXt3Yani6acDVUXCmqV18YffGkEATOXEKivYW39Ly18qoMc1yGlXnD9XDNiqtPnXG-YJ1-HESQUQo4jZksFZrPaM5yptGSahm3vbq56pyUUaRZ7h5MNu26xZZdK2EIHnEREAdYvWgOX_VDmvpV8-kp9dp10HrESqzYPqvODquzZCpL2z3XCS-KfB-BBE4pDuuzZXJ_Nf-wORyLXu2kW___6OfRnHX2h92D7_g2dInlWJZ6umFn9IKLi8" alt="Descarga de aguas residuales sin tratar" class="w-full h-56 object-cover group-hover:scale-105 transition-transform duration-surface-enter ease-surface-enter">
+              </div>
+              <header class="mb-gutter-xs">
+                <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Contaminación por residuos y aguas residuales</h3>
+              </header>
+              <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Gran parte de las aguas residuales regresan a los ecosistemas sin tratamiento, propagando enfermedades y dañando la biodiversidad.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. SECCIÓN IMPORTANCIA DEL AGUA -->
+      <section id="importancia" class="py-section bg-gradient-to-b from-primary-95/70 to-surface-container-low scroll-mt-20">
+        <div class="max-w-[1200px] mx-auto px-gutter-md md:px-gutter-lg">
+          <!-- Encabezado + Fotografía de cascada natural -->
+          <div class="reveal grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center mb-gutter-xl">
+            <div class="lg:col-span-6 flex flex-col gap-gutter-md">
+              <span class="inline-flex w-fit items-center gap-1.5 px-3 py-1 rounded-full bg-tertiary-95 text-tertiary font-label text-label-md" data-design-text-token="label-md">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">eco</span>
+                Equilibrio vital
+              </span>
+              <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">
+                ¿Por qué debemos cuidar el agua?
+              </h2>
+              <p class="font-body text-body-lg text-on-surface-variant text-pretty" data-design-text-token="body-lg">
+                El agua limpia es el motor silencioso de la salud, la alimentación y la naturaleza. Protegerla garantiza bienestar hoy y mañana.
+              </p>
+            </div>
+
+            <div class="lg:col-span-6">
+              <div class="relative overflow-hidden rounded-xl shadow-md border border-on-primary/50">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCGPBxBPa7Ux1_xJ4Z7BqapAqBshrF_VI_ucB8Pj6EeZvTi7NWHX6eW1E_QAquv6n-zKvGAtpZRgRt-3UKaeSye2DGQBK2HthL8rS4UlW_ucOUKP0jxeWKVUhdDhbinH5aGo6dQunuCHBjjMm84b5NzFA3Dugebx4gFiBQf1xT0m_ygQUqDAvxc5rZ4ybWWenoVOCeHHf9H1LNFxrffv4piJCFdrAeXDQBm7cnQKG6B5iV65q63r-HWhPkH3NB-sGub" alt="Cascada natural con gotas de agua cristalina en el bosque" class="w-full h-64 md:h-72 object-cover">
+                <div class="absolute bottom-gutter-md left-gutter-md right-gutter-md px-gutter-md py-2.5 rounded-lg bg-surface-container-lowest/90 backdrop-blur-md flex items-center justify-between gap-gutter-sm">
+                  <span class="font-label text-label-md text-primary" data-design-text-token="label-md">Fuente de vida natural</span>
+                  <span class="font-label text-label-sm text-tertiary tabular-nums" data-design-text-token="label-sm">ODS 6</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4 Tarjetas visuales de importancia -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
+            <article class="reveal flex flex-col h-full bg-surface-container-lowest rounded-xl p-gutter-lg border border-outline-variant/40 shadow-sm hover:shadow-md hover:-translate-y-1 transition-transform duration-state-change ease-state-change">
+              <div class="flex items-center gap-gutter-md mb-gutter-sm">
+                <div class="w-12 h-12 shrink-0 rounded-lg bg-primary-95 text-primary flex items-center justify-center">
+                  <span class="material-symbols-outlined text-headline-md" aria-hidden="true">favorite</span>
+                </div>
+                <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">La vida humana y la salud</h3>
+              </div>
+              <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Hidrata nuestro cuerpo, regula la temperatura y previene enfermedades infecciosas desde la infancia.
+              </p>
+            </article>
+
+            <article class="reveal flex flex-col h-full bg-surface-container-lowest rounded-xl p-gutter-lg border border-outline-variant/40 shadow-sm hover:shadow-md hover:-translate-y-1 transition-transform duration-state-change ease-state-change">
+              <div class="flex items-center gap-gutter-md mb-gutter-sm">
+                <div class="w-12 h-12 shrink-0 rounded-lg bg-tertiary-95 text-tertiary flex items-center justify-center">
+                  <span class="material-symbols-outlined text-headline-md" aria-hidden="true">agriculture</span>
+                </div>
+                <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">La agricultura y producción de alimentos</h3>
+              </div>
+              <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Sin agua limpia no hay cultivos sanos, cosechas sostenibles ni seguridad alimentaria para las comunidades.
+              </p>
+            </article>
+
+            <article class="reveal flex flex-col h-full bg-surface-container-lowest rounded-xl p-gutter-lg border border-outline-variant/40 shadow-sm hover:shadow-md hover:-translate-y-1 transition-transform duration-state-change ease-state-change">
+              <div class="flex items-center gap-gutter-md mb-gutter-sm">
+                <div class="w-12 h-12 shrink-0 rounded-lg bg-secondary-95 text-secondary flex items-center justify-center">
+                  <span class="material-symbols-outlined text-headline-md" aria-hidden="true">pets</span>
+                </div>
+                <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Los animales y ecosistemas</h3>
+              </div>
+              <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Mantiene vivos bosques, humedales y ríos que sirven de hogar y refugio a miles de especies.
+              </p>
+            </article>
+
+            <article class="reveal flex flex-col h-full bg-surface-container-lowest rounded-xl p-gutter-lg border border-outline-variant/40 shadow-sm hover:shadow-md hover:-translate-y-1 transition-transform duration-state-change ease-state-change">
+              <div class="flex items-center gap-gutter-md mb-gutter-sm">
+                <div class="w-12 h-12 shrink-0 rounded-lg bg-primary-95 text-primary flex items-center justify-center">
+                  <span class="material-symbols-outlined text-headline-md" aria-hidden="true">clean_hands</span>
+                </div>
+                <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">La higiene y el saneamiento</h3>
+              </div>
+              <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Permite el lavado de manos, la limpieza del hogar y sistemas de saneamiento dignos para todas las personas.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. SECCIÓN SOLUCIONES -->
+      <section id="soluciones" class="py-section bg-surface scroll-mt-20">
+        <div class="max-w-[1200px] mx-auto px-gutter-md md:px-gutter-lg">
+          <div class="reveal max-w-2xl mb-gutter-xl flex flex-col gap-gutter-sm">
+            <span class="inline-flex w-fit items-center gap-1.5 px-3 py-1 rounded-full bg-tertiary-95 text-tertiary font-label text-label-md" data-design-text-token="label-md">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">tips_and_updates</span>
+              Consejos prácticos
+            </span>
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">
+              Pequeñas acciones, grandes cambios
+            </h2>
+            <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+              Incorporar hábitos sencillos en tu rutina diaria multiplica el impacto positivo en tu hogar y comunidad.
+            </p>
+          </div>
+
+          <!-- 5 consejos prácticos en cuadrícula equilibrada (3 arriba + 2 abajo en desktop) -->
+          <div class="grid grid-cols-1 md:grid-cols-6 gap-gutter-lg items-stretch">
+            <article class="reveal md:col-span-2 flex flex-col h-full bg-surface-container-low rounded-xl p-gutter-lg border border-outline-variant/40 hover:bg-surface-container-lowest hover:shadow-md hover:-translate-y-1 transition-transform duration-state-change ease-state-change">
+              <div class="w-12 h-12 rounded-full bg-gradient-to-br from-primary to-secondary-container text-on-primary flex items-center justify-center mb-gutter-md shadow-sm">
+                <span class="material-symbols-outlined text-headline-md" aria-hidden="true">water_drop</span>
+              </div>
+              <h3 class="font-headline text-title-lg text-on-surface mb-gutter-xs" data-design-text-token="title-lg">Cerrar la llave mientras nos cepillamos</h3>
+              <p class="font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">
+                Usa un vaso con agua al lavarte los dientes y evita dejar correr hasta 12 litros por minuto sin necesidad.
+              </p>
+            </article>
+
+            <article class="reveal md:col-span-2 flex flex-col h-full bg-surface-container-low rounded-xl p-gutter-lg border border-outline-variant/40 hover:bg-surface-container-lowest hover:shadow-md hover:-translate-y-1 transition-transform duration-state-change ease-state-change">
+              <div class="w-12 h-12 rounded-full bg-gradient-to-br from-primary to-secondary-container text-on-primary flex items-center justify-center mb-gutter-md shadow-sm">
+                <span class="material-symbols-outlined text-headline-md" aria-hidden="true">plumbing</span>
+              </div>
+              <h3 class="font-headline text-title-lg text-on-surface mb-gutter-xs" data-design-text-token="title-lg">Reparar las fugas de agua</h3>
+              <p class="font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">
+                Una llave que gotea o un inodoro con fuga puede desperdiciar cientos de litros al mes. Revísalos a tiempo.
+              </p>
+            </article>
+
+            <article class="reveal md:col-span-2 flex flex-col h-full bg-surface-container-low rounded-xl p-gutter-lg border border-outline-variant/40 hover:bg-surface-container-lowest hover:shadow-md hover:-translate-y-1 transition-transform duration-state-change ease-state-change">
+              <div class="w-12 h-12 rounded-full bg-gradient-to-br from-primary to-secondary-container text-on-primary flex items-center justify-center mb-gutter-md shadow-sm">
+                <span class="material-symbols-outlined text-headline-md" aria-hidden="true">delete_sweep</span>
+              </div>
+              <h3 class="font-headline text-title-lg text-on-surface mb-gutter-xs" data-design-text-token="title-lg">No arrojar basura a los ríos</h3>
+              <p class="font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">
+                Deposita siempre tus residuos en contenedores adecuados y evita que plásticos o aceites lleguen al drenaje.
+              </p>
+            </article>
+
+            <article class="reveal md:col-span-3 flex flex-col h-full bg-surface-container-low rounded-xl p-gutter-lg border border-outline-variant/40 hover:bg-surface-container-lowest hover:shadow-md hover:-translate-y-1 transition-transform duration-state-change ease-state-change">
+              <div class="w-12 h-12 rounded-full bg-gradient-to-br from-tertiary to-tertiary-container text-on-tertiary flex items-center justify-center mb-gutter-md shadow-sm">
+                <span class="material-symbols-outlined text-headline-md" aria-hidden="true">recycling</span>
+              </div>
+              <h3 class="font-headline text-title-lg text-on-surface mb-gutter-xs" data-design-text-token="title-lg">Reutilizar el agua cuando sea posible</h3>
+              <p class="font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">
+                Recolecta el agua fría que sale antes de la ducha caliente o el agua de lluvia para regar plantas y limpiar pisos.
+              </p>
+            </article>
+
+            <article class="reveal md:col-span-3 flex flex-col h-full bg-surface-container-low rounded-xl p-gutter-lg border border-outline-variant/40 hover:bg-surface-container-lowest hover:shadow-md hover:-translate-y-1 transition-transform duration-state-change ease-state-change">
+              <div class="w-12 h-12 rounded-full bg-gradient-to-br from-tertiary to-tertiary-container text-on-tertiary flex items-center justify-center mb-gutter-md shadow-sm">
+                <span class="material-symbols-outlined text-headline-md" aria-hidden="true">nature_people</span>
+              </div>
+              <h3 class="font-headline text-title-lg text-on-surface mb-gutter-xs" data-design-text-token="title-lg">Evitar contaminar las fuentes naturales</h3>
+              <p class="font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">
+                Elige productos de limpieza biodegradables y nunca viertas medicamentos ni pinturas por el lavabo.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. SECCIÓN INTERACTIVA (CUESTIONARIO) -->
+      <section id="cuestionario" class="py-section bg-gradient-to-b from-surface-container-low to-primary-95/60 scroll-mt-20">
+        <div class="max-w-[900px] mx-auto px-gutter-md md:px-gutter-lg">
+          <div class="reveal text-center max-w-xl mx-auto mb-gutter-xl flex flex-col items-center gap-gutter-sm">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-95 text-primary font-label text-label-md" data-design-text-token="label-md">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">quiz</span>
+              Autoevaluación rápida
+            </span>
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">
+              ¿Cuánto cuidas el agua?
+            </h2>
+            <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+              Responde estas 4 preguntas breves para conocer tu nivel actual y recibir recomendaciones personalizadas.
+            </p>
+          </div>
+
+          <!-- Tarjeta del cuestionario -->
+          <div class="reveal bg-surface-container-lowest rounded-xl p-gutter-lg md:p-gutter-xl border border-outline-variant/40 shadow-md">
+            <!-- Vista de preguntas -->
+            <div id="quiz-question-view">
+              <div class="flex items-center justify-between gap-gutter-md mb-gutter-md">
+                <span id="quiz-progress-label" class="font-label text-label-md text-primary tabular-nums" data-design-text-token="label-md">Pregunta 1 de 4</span>
+                <span id="quiz-score-badge" class="font-label text-label-sm px-3 py-1 rounded-full bg-primary-95 text-primary tabular-nums" data-design-text-token="label-sm">4 pasos</span>
+              </div>
+
+              <!-- Barra de progreso -->
+              <div class="w-full h-2 rounded-full bg-surface-container overflow-hidden mb-gutter-lg">
+                <div id="quiz-progress-bar" class="h-full bg-gradient-to-r from-primary to-secondary-container rounded-full transition-transform duration-state-change" style="width: 25%;"></div>
+              </div>
+
+              <h3 id="quiz-question-text" class="font-headline text-headline-md text-on-surface mb-gutter-lg text-balance" data-design-text-token="headline-md">
+                Cargando pregunta...
+              </h3>
+
+              <div id="quiz-options" class="grid grid-cols-1 gap-gutter-sm mb-gutter-lg">
+                <!-- Opciones inyectadas por JS -->
+              </div>
+
+              <div class="flex items-center justify-between gap-gutter-md pt-2 border-t border-outline-variant/30">
+                <button id="quiz-prev-btn" type="button" class="inline-flex items-center justify-center px-gutter-md py-2.5 rounded-full text-on-surface-variant font-label text-label-lg hover:bg-surface-container-low disabled:opacity-40 disabled:pointer-events-none transition-colors">
+                  <span data-design-text-token="label-lg">Anterior</span>
+                </button>
+
+                <button id="quiz-next-btn" type="button" disabled class="inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-2.5 rounded-full bg-primary text-on-primary font-label text-label-lg hover:bg-primary-container disabled:bg-surface-container-high disabled:text-outline disabled:cursor-not-allowed transition-colors">
+                  <span id="quiz-next-label" data-design-text-token="label-lg">Siguiente</span>
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Vista de resultados -->
+            <div id="quiz-result-view" class="hidden">
+              <div class="flex flex-col items-center text-center gap-gutter-md mb-gutter-lg">
+                <div id="quiz-result-icon-wrap" class="w-16 h-16 rounded-full bg-tertiary-95 text-tertiary flex items-center justify-center">
+                  <span id="quiz-result-icon" class="material-symbols-outlined text-headline-lg" aria-hidden="true">verified</span>
+                </div>
+                <span id="quiz-result-level" class="inline-flex px-4 py-1 rounded-full bg-primary-95 text-primary font-label text-label-md" data-design-text-token="label-md">Resultado</span>
+                <h3 id="quiz-result-title" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Tu puntuación</h3>
+                <p id="quiz-result-score" class="font-display text-headline-lg-mobile md:text-headline-lg text-primary tabular-nums" data-design-text-token="headline-lg">0 / 12 puntos</p>
+                <p id="quiz-result-summary" class="font-body text-body-md text-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-md"></p>
+              </div>
+
+              <div class="bg-surface-container-low rounded-lg p-gutter-md md:p-gutter-lg mb-gutter-lg">
+                <h4 class="font-headline text-title-md text-on-surface mb-gutter-sm" data-design-text-token="title-md">Recomendaciones para tus hábitos</h4>
+                <ul id="quiz-recommendations" class="flex flex-col gap-gutter-sm font-body text-body-sm text-on-surface-variant">
+                  <!-- Recomendaciones generadas por JS -->
+                </ul>
+              </div>
+
+              <div class="flex justify-center">
+                <button id="quiz-restart-btn" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-full bg-primary text-on-primary font-label text-label-lg hover:bg-primary-container transition-colors">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">refresh</span>
+                  <span data-design-text-token="label-lg">Volver a realizar cuestionario</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. SECCIÓN COMPROMISO -->
+      <section id="compromiso" class="relative overflow-hidden py-section scroll-mt-20">
+        <!-- Imagen de manos sosteniendo agua limpia -->
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrDBP3idTcA3pRXH9uVjuRUdAVzfnW9RxF9VDpWE8IBijAxBHZDMuntj7kCuubJPAfnu8qwDdmYY0f4BSN1_RNr2l8gAVnoKMvlPXupOLVZTQ1k0gnTd84gouePIw0B2x9JqZDoyJ5f6vrauFKskggRg5cRfwJGwSsoj5M_AkgqwzXnNf6DECkrKpgeegPh19Zx_SbK9iUgix-7SQ8jgLChRoAa5g65Pt7tL1p6mq8I9aKNImLC37cHHtCe_" alt="Manos sosteniendo agua limpia sobre fondo azul" class="absolute inset-0 w-full h-full object-cover">
+        <div class="absolute inset-0 bg-gradient-to-r from-primary-10/90 via-primary/80 to-primary-container/80"></div>
+
+        <div class="relative z-10 max-w-[900px] mx-auto px-gutter-md md:px-gutter-lg text-center flex flex-col items-center gap-gutter-lg">
+          <div class="reveal inline-flex items-center gap-gutter-sm px-4 py-1.5 rounded-full bg-primary-10/75 backdrop-blur-md border border-on-primary/30 text-on-primary">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">water_drop</span>
+            <span class="font-label text-label-md" data-design-text-token="label-md">Acción colectiva · ODS 6</span>
+          </div>
+
+          <h2 class="reveal font-headline text-headline-lg-mobile md:text-headline-lg text-on-primary text-balance" data-design-text-token="headline-lg">
+            El futuro del agua está en nuestras manos
+          </h2>
+
+          <p class="reveal font-body text-body-lg text-on-primary max-w-prose text-pretty" data-design-text-token="body-lg">
+            Un pequeño cambio en nuestros hábitos puede marcar una gran diferencia.
+          </p>
+
+          <div class="reveal flex flex-col items-center gap-gutter-md pt-2">
+            <button id="pledge-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg sm:px-gutter-xl py-3.5 rounded-full bg-surface-container-lowest text-primary font-label text-label-lg shadow-xl hover:bg-primary-95 hover:-translate-y-0.5 active:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary-container transition-transform duration-state-change ease-state-change">
+              <span id="pledge-btn-icon" class="material-symbols-outlined text-title-lg shrink-0" aria-hidden="true">water_drop</span>
+              <span id="pledge-btn-text" data-design-text-token="label-lg">Yo me comprometo a cuidar el agua</span>
+            </button>
+
+            <p id="pledge-status" class="font-label text-label-md text-tertiary-95 min-h-[24px] tabular-nums" data-design-text-token="label-md">
+              <span id="pledge-count">1,284</span> personas ya asumieron el compromiso
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 8. PIE DE PÁGINA -->
+    <footer class="bg-primary-10 text-on-primary py-12 border-t border-on-primary/10">
+      <div class="max-w-[1200px] mx-auto px-gutter-md md:px-gutter-lg">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-xl items-start pb-gutter-lg border-b border-on-primary/15">
+          <div class="md:col-span-5 flex flex-col gap-gutter-sm">
+            <div class="inline-flex items-center gap-gutter-sm">
+              <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-primary-container text-on-primary">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12 2.5C12 2.5 5 10.2 5 14.8C5 18.8 8.1 22 12 22C15.9 22 19 18.8 19 14.8C19 10.2 12 2.5 12 2.5Z"></path>
+                </svg>
+              </span>
+              <span class="font-headline text-title-lg text-on-primary" data-design-text-token="title-lg">Gota de Vida</span>
+            </div>
+            <p class="font-body text-body-sm text-on-primary/80 text-pretty" data-design-text-token="body-sm">
+              ODS 6: Agua limpia y saneamiento — Garantizar la disponibilidad de agua y su gestión sostenible.
+            </p>
+            <p class="font-label text-label-md text-secondary-container" data-design-text-token="label-md">
+              Cada gota cuenta, cuidemos el agua
+            </p>
+          </div>
+
+          <nav aria-label="Enlaces del pie de página" class="md:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-gutter-md">
+            <a href="#inicio" class="font-body text-body-sm text-on-primary/80 hover:text-on-primary transition-colors" data-design-text-token="body-sm">Inicio</a>
+            <a href="#problema" class="font-body text-body-sm text-on-primary/80 hover:text-on-primary transition-colors" data-design-text-token="body-sm">El problema</a>
+            <a href="#importancia" class="font-body text-body-sm text-on-primary/80 hover:text-on-primary transition-colors" data-design-text-token="body-sm">Importancia</a>
+            <a href="#soluciones" class="font-body text-body-sm text-on-primary/80 hover:text-on-primary transition-colors" data-design-text-token="body-sm">Soluciones</a>
+            <a href="#cuestionario" class="font-body text-body-sm text-on-primary/80 hover:text-on-primary transition-colors" data-design-text-token="body-sm">Cuestionario</a>
+            <a href="#compromiso" class="font-body text-body-sm text-on-primary/80 hover:text-on-primary transition-colors" data-design-text-token="body-sm">Compromiso</a>
+          </nav>
+        </div>
+
+        <div class="pt-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-gutter-sm text-on-primary/65">
+          <p class="font-body text-body-sm" data-design-text-token="body-sm">© 2026 Gota de Vida. Educación ambiental para el futuro.</p>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Objetivo de Desarrollo Sostenible 6</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    // Menú móvil
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const mobileMenuIcon = document.getElementById('mobile-menu-icon');
+    const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+    if (mobileMenuBtn && mobileMenu) {
+      mobileMenuBtn.addEventListener('click', () => {
+        const isHidden = mobileMenu.classList.contains('hidden');
+        mobileMenu.classList.toggle('hidden');
+        mobileMenuBtn.setAttribute('aria-expanded', String(isHidden));
+        mobileMenuIcon.textContent = isHidden ? 'close' : 'menu';
+      });
+
+      mobileNavLinks.forEach((link) => {
+        link.addEventListener('click', () => {
+          mobileMenu.classList.add('hidden');
+          mobileMenuBtn.setAttribute('aria-expanded', 'false');
+          mobileMenuIcon.textContent = 'menu';
+        });
+      });
+    }
+
+    // Animaciones suaves al desplazarse
+    const revealElements = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.12, rootMargin: '0px 0px -24px 0px' }
+      );
+      revealElements.forEach((el) => observer.observe(el));
+    } else {
+      revealElements.forEach((el) => el.classList.add('is-visible'));
+    }
+
+    // Cuestionario interactivo de 4 preguntas
+    const quizData = [
+      {
+        question: '1. Al cepillarte los dientes o lavarte las manos, ¿qué haces con la llave?',
+        options: [
+          { text: 'La cierro mientras me cepillo o enjabono', points: 3, tip: null },
+          { text: 'La dejo abierta a media presión', points: 1, tip: 'Cierra por completo la llave al cepillarte o enjabonarte; ahorrarás decenas de litros diarios.' },
+          { text: 'La dejo abierta todo el tiempo', points: 0, tip: 'Usa un vaso con agua al cepillarte para evitar que el agua potable se pierda por el desagüe.' }
+        ]
+      },
+      {
+        question: '2. ¿Cuánto tiempo dura habitualmente tu ducha diaria?',
+        options: [
+          { text: 'Menos de 5 minutos y cierro la llave al enjabonarme', points: 3, tip: null },
+          { text: 'Entre 5 y 10 minutos', points: 2, tip: 'Intenta reducir 2 minutos de tu ducha usando una canción corta como referencia.' },
+          { text: 'Más de 10 minutos', points: 0, tip: 'Acortar tus duchas a 5 minutos puede ahorrar más de 50 litros en cada baño.' }
+        ]
+      },
+      {
+        question: '3. Si notas una fuga o goteo en una llave o inodoro de tu casa, ¿qué haces?',
+        options: [
+          { text: 'Busco repararla o avisar de inmediato', points: 3, tip: null },
+          { text: 'Espero varios días o semanas a que alguien la arregle', points: 1, tip: 'Reparar un empaque o fuga el mismo día evita pérdidas continuas de agua potable.' },
+          { text: 'No le presto atención si es solo un goteo leve', points: 0, tip: 'Un solo goteo constante puede desperdiciar más de 30 litros de agua al día.' }
+        ]
+      },
+      {
+        question: '4. ¿Qué haces con el aceite de cocina usado o residuos que podrían contaminar el agua?',
+        options: [
+          { text: 'Los separo en un envase cerrado y los llevo a un punto limpio', points: 3, tip: null },
+          { text: 'A veces los tiro en la basura común', points: 1, tip: 'Almacena el aceite usado en una botella y entrégalo en centros de reciclaje.' },
+          { text: 'Los tiro por el fregadero o el desagüe', points: 0, tip: 'Nunca viertas aceite ni químicos al fregadero: un litro de aceite contamina hasta mil litros de agua.' }
+        ]
+      }
+    ];
+
+    let currentQuestion = 0;
+    const userAnswers = [null, null, null, null];
+
+    const questionView = document.getElementById('quiz-question-view');
+    const resultView = document.getElementById('quiz-result-view');
+    const progressLabel = document.getElementById('quiz-progress-label');
+    const progressBar = document.getElementById('quiz-progress-bar');
+    const questionText = document.getElementById('quiz-question-text');
+    const optionsContainer = document.getElementById('quiz-options');
+    const prevBtn = document.getElementById('quiz-prev-btn');
+    const nextBtn = document.getElementById('quiz-next-btn');
+    const nextLabel = document.getElementById('quiz-next-label');
+    const restartBtn = document.getElementById('quiz-restart-btn');
+
+    function renderQuestion() {
+      const item = quizData[currentQuestion];
+      progressLabel.textContent = `Pregunta ${currentQuestion + 1} de ${quizData.length}`;
+      progressBar.style.width = `${((currentQuestion + 1) / quizData.length) * 100}%`;
+      questionText.textContent = item.question;
+
+      optionsContainer.innerHTML = '';
+      item.options.forEach((opt, index) => {
+        const isSelected = userAnswers[currentQuestion] === index;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = isSelected
+          ? 'w-full text-left px-gutter-md py-3.5 rounded-lg border-2 border-primary bg-primary-95 text-on-surface font-body text-body-md flex items-center justify-between gap-gutter-sm transition-colors'
+          : 'w-full text-left px-gutter-md py-3.5 rounded-lg border border-outline-variant/60 bg-surface-container-lowest hover:border-primary hover:bg-primary-95/40 text-on-surface font-body text-body-md flex items-center justify-between gap-gutter-sm transition-colors';
+
+        const textSpan = document.createElement('span');
+        textSpan.textContent = opt.text;
+        textSpan.setAttribute('data-design-text-token', 'body-md');
+
+        const iconSpan = document.createElement('span');
+        iconSpan.className = 'material-symbols-outlined text-title-lg ' + (isSelected ? 'text-primary' : 'text-outline-variant');
+        iconSpan.setAttribute('aria-hidden', 'true');
+        iconSpan.textContent = isSelected ? 'check_circle' : 'radio_button_unchecked';
+
+        btn.appendChild(textSpan);
+        btn.appendChild(iconSpan);
+
+        btn.addEventListener('click', () => {
+          userAnswers[currentQuestion] = index;
+          renderQuestion();
+        });
+
+        optionsContainer.appendChild(btn);
+      });
+
+      prevBtn.disabled = currentQuestion === 0;
+      nextBtn.disabled = userAnswers[currentQuestion] === null;
+      nextLabel.textContent = currentQuestion === quizData.length - 1 ? 'Ver resultado' : 'Siguiente';
+    }
+
+    function showResults() {
+      let totalScore = 0;
+      const tips = [];
+
+      quizData.forEach((item, qIdx) => {
+        const chosenIdx = userAnswers[qIdx];
+        const chosen = item.options[chosenIdx];
+        totalScore += chosen.points;
+        if (chosen.tip) {
+          tips.push(chosen.tip);
+        }
+      });
+
+      if (tips.length === 0) {
+        tips.push('Sigue compartiendo tus buenos hábitos con tu familia y escuela para multiplicar el ahorro de agua.');
+        tips.push('Considera recolectar agua de lluvia para el riego de plantas y áreas verdes.');
+      }
+
+      const resultLevel = document.getElementById('quiz-result-level');
+      const resultTitle = document.getElementById('quiz-result-title');
+      const resultScore = document.getElementById('quiz-result-score');
+      const resultSummary = document.getElementById('quiz-result-summary');
+      const recList = document.getElementById('quiz-recommendations');
+
+      resultScore.textContent = `${totalScore} / 12 puntos`;
+
+      if (totalScore >= 10) {
+        resultLevel.textContent = 'Nivel: Guardián del Agua';
+        resultTitle.textContent = '¡Excelente compromiso ambiental!';
+        resultSummary.textContent = 'Tus hábitos diarios protegen activamente el agua limpia y reflejan una gran conciencia con el ODS 6.';
+      } else if (totalScore >= 6) {
+        resultLevel.textContent = 'Nivel: Aprendiz Consciente';
+        resultTitle.textContent = 'Vas por buen camino';
+        resultSummary.textContent = 'Ya practicas acciones valiosas, pero aún tienes oportunidades claras para ahorrar y proteger más agua.';
+      } else {
+        resultLevel.textContent = 'Nivel: Momento de Actuar';
+        resultTitle.textContent = '¡Hoy es un gran día para empezar!';
+        resultSummary.textContent = 'Pequeños ajustes en tu rutina diaria reducirán enormemente tu huella hídrica y ayudarán al planeta.';
+      }
+
+      recList.innerHTML = '';
+      tips.forEach((tipText) => {
+        const li = document.createElement('li');
+        li.className = 'flex items-start gap-gutter-sm';
+        li.innerHTML = `<span class="material-symbols-outlined text-tertiary text-title-md shrink-0 mt-0.5" aria-hidden="true">check_circle</span><span>${tipText}</span>`;
+        recList.appendChild(li);
+      });
+
+      questionView.classList.add('hidden');
+      resultView.classList.remove('hidden');
+    }
+
+    prevBtn.addEventListener('click', () => {
+      if (currentQuestion > 0) {
+        currentQuestion--;
+        renderQuestion();
+      }
+    });
+
+    nextBtn.addEventListener('click', () => {
+      if (userAnswers[currentQuestion] === null) return;
+      if (currentQuestion < quizData.length - 1) {
+        currentQuestion++;
+        renderQuestion();
+      } else {
+        showResults();
+      }
+    });
+
+    restartBtn.addEventListener('click', () => {
+      currentQuestion = 0;
+      for (let i = 0; i < userAnswers.length; i++) userAnswers[i] = null;
+      resultView.classList.add('hidden');
+      questionView.classList.remove('hidden');
+      renderQuestion();
+    });
+
+    renderQuestion();
+
+    // Botón interactivo de compromiso
+    const pledgeBtn = document.getElementById('pledge-btn');
+    const pledgeBtnText = document.getElementById('pledge-btn-text');
+    const pledgeBtnIcon = document.getElementById('pledge-btn-icon');
+    const pledgeStatus = document.getElementById('pledge-status');
+    let pledged = false;
+    let pledgeTotal = 1284;
+
+    if (pledgeBtn) {
+      pledgeBtn.addEventListener('click', () => {
+        if (!pledged) {
+          pledged = true;
+          pledgeTotal += 1;
+          pledgeBtn.classList.remove('bg-surface-container-lowest', 'text-primary', 'hover:bg-primary-95');
+          pledgeBtn.classList.add('bg-tertiary-95', 'text-tertiary');
+          pledgeBtnIcon.textContent = 'check_circle';
+          pledgeBtnText.textContent = '¡Compromiso asumido!';
+          pledgeStatus.textContent = `¡Gracias por sumarte! Ya somos ${pledgeTotal.toLocaleString('es-ES')} personas cuidando el agua.`;
+        }
+      });
+    }
+  </script>
+
+
+</body></html>
